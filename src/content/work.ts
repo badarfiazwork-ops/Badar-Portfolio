@@ -2,22 +2,22 @@ export type Screen = { id: string; height: number; alt: string; caption: string 
 
 export const tameerScreens: Screen[] = [
   {
-    id: "request",
-    height: 1778,
-    alt: "First of six steps for posting a project request, asking for the project category",
-    caption: "Posting a project request, step one of six",
+    id: "pros",
+    height: 1753,
+    alt: "Pros screen with residential categories such as structural, house builder and interior designer",
+    caption: "Finding residential professionals",
   },
   {
-    id: "assistant",
-    height: 1745,
-    alt: "Tameer Chat assistant with suggested questions about construction costs",
-    caption: "The in-app assistant",
+    id: "market",
+    height: 1753,
+    alt: "Marketplace with categories for bricks, cement, metal work, paints and other materials",
+    caption: "The materials marketplace",
   },
   {
-    id: "project",
-    height: 1758,
-    alt: "A finished house project in Lahore with its trades, description and contact buttons",
-    caption: "A project page",
+    id: "supplier",
+    height: 1753,
+    alt: "A spacer block supplier's page in the marketplace with featured products and prices",
+    caption: "A supplier’s page",
   },
 ];
 

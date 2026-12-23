@@ -15,7 +15,6 @@ const person = {
   jobTitle: "Full-Stack Mobile Application Developer",
   email: `mailto:${site.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
-  worksFor: { "@type": "Organization", name: "Wonder Craftz" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "The University of Lahore" },
   sameAs: [site.linkedin, site.github],
 };

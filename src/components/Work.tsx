@@ -1,14 +1,35 @@
-import type { CSSProperties } from "react";
-import { migration, notificationFlows, tameerContributions, tameerScreens, tameerStack } from "@/content/work";
+import { tameerContributions, tameerScreens, tameerStack } from "@/content/work";
+import { FlowRunner } from "./FlowRunner";
+import { More } from "./More";
 import { Gap } from "./Gap";
 import { Phone } from "./Phone";
+import { Race } from "./Race";
+
+const index = [
+  { id: "tameer", name: "Tameer.ai", what: "Mobile app for construction" },
+  // Hidden for now. Restore together with <Migration /> below.
+  // { id: "migration", name: "Firebase to PostgreSQL", what: "Backend migration" },
+  { id: "health", name: "Health Explorer AI", what: "Healthcare discovery, web" },
+  { id: "n24", name: "N24 Arts", what: "Art collection, backend and admin" },
+  { id: "finance", name: "Deep Finance", what: "Financial records" },
+];
 
 export function Work() {
   return (
     <section id="work" aria-labelledby="work-title">
-      <h2 id="work-title" className="sr-only">Selected work</h2>
+      <div className="wrap work-intro">
+        <h2 id="work-title">Selected work</h2>
+        <ul className="work-index">
+          {index.map((p) => (
+            <li key={p.id} className={p.id}>
+              <a href={`#${p.id}`}><strong>{p.name}</strong> <span>{p.what}</span></a>
+            </li>
+          ))}
+        </ul>
+      </div>
       <Tameer />
-      <Migration />
+      {/* Firebase to PostgreSQL, hidden for now. */}
+      {/* <Migration /> */}
       <HealthExplorer />
       <Arts />
       <DeepFinance />
@@ -18,28 +39,33 @@ export function Work() {
 
 function Tameer() {
   return (
-    <article className="tameer">
+    <article className="tameer" id="tameer">
       <div className="wrap">
-        <div className="project-head">
-          <h3>Tameer.ai</h3>
+        <h3>Tameer.ai</h3>
+        <div className="tameer-head">
           <p className="lead">
             A mobile app for Pakistan’s construction industry. Building a house there means finding architects,
             contractors, skilled labour and materials. Tameer.ai puts them in one place, where people can search, compare
             and post a request for their project.
           </p>
+          <p className="links">
+            <a href="https://www.tameer.ai/">Visit tameer.ai</a>
+            <a href="https://apps.apple.com/pk/app/tameer-ai/id6762259812">App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=com.tameerai.mobile">Google Play</a>
+          </p>
         </div>
 
-        <ul className="screens">
+        <ul className="screens" tabIndex={0} aria-label="App screenshots">
           {tameerScreens.map((s) => (
             <li key={s.id}>
-              <Phone id={s.id} height={s.height} alt={s.alt} sizes="(max-width: 700px) 66vw, 340px" />
+              <Phone id={s.id} height={s.height} alt={s.alt} sizes="(max-width: 760px) 72vw, 380px" />
               <p>{s.caption}</p>
             </li>
           ))}
         </ul>
 
-        <div className="split">
-          <h4>What I worked on</h4>
+        <h4 className="sub">What I worked on</h4>
+        <More label={`Show all ${tameerContributions.length} areas`}>
           <dl className="contributions">
             {tameerContributions.map((c) => (
               <div key={c.title}>
@@ -48,45 +74,26 @@ function Tameer() {
               </div>
             ))}
           </dl>
-        </div>
+        </More>
 
-        <div className="split">
-          <div>
-            <h4>How notifications reach a phone</h4>
-            <p>I contributed to two paths: one reacts to activity, the other helps the team write campaigns.</p>
-          </div>
-          <div className="flows">
-            {notificationFlows.map((f) => (
-              <div key={f.title} className="flow">
-                <h5>{f.title}</h5>
-                <p>{f.summary}</p>
-                <ol>
-                  {f.steps.map((s) => <li key={s}>{s}</li>)}
-                </ol>
-              </div>
-            ))}
-          </div>
-        </div>
+        <h4 className="sub">How notifications reach a phone</h4>
+        <p className="sub-note">I contributed to two paths: one reacts to activity, the other helps the team write campaigns.</p>
+        <FlowRunner />
 
-        <p className="stack"><strong>Built with</strong> {tameerStack.join(", ")}</p>
-        <p className="aside">I also represented Tameer.ai at Build Asia 2026.</p>
-        <p className="project-links">
-          <a href="https://www.tameer.ai/">Visit tameer.ai</a>
-          <a href="https://apps.apple.com/pk/app/tameer-ai/id6762259812">App Store</a>
-          <a href="https://play.google.com/store/apps/details?id=com.tameerai.mobile">Google Play</a>
-        </p>
+        <p className="built"><strong>Built with</strong> {tameerStack.join(", ")}</p>
+        <p className="built">I also represented Tameer.ai at Build Asia 2026.</p>
       </div>
     </article>
   );
 }
 
 function Migration() {
-  const max = Math.max(...migration.map((m) => m.ms));
   return (
-    <article className="wrap section">
-      <div className="project">
+    <article className="migration" id="migration">
+      <div className="wrap">
         <h3>Moving from Firebase to PostgreSQL</h3>
-        <div className="prose">
+        <Race />
+        <div className="migration-text">
           <p className="lead">
             Firebase served one of our products well in its first year. As it grew, large datasets and deeply nested
             subcollections slowed it down.
@@ -98,39 +105,45 @@ function Migration() {
           <Gap>which product this was, and which part of the migration was yours.</Gap>
         </div>
       </div>
-      <dl className="bars" aria-label="Average response time">
-        {migration.map((m) => (
-          <div key={m.label}>
-            <dt>{m.label}</dt>
-            <dd style={{ "--size": `${(m.ms / max) * 100}%` } as CSSProperties}>{m.text}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="stack">Average response time</p>
     </article>
+  );
+}
+
+/** A desktop and a phone capture of a live site. */
+function Shots({ name, id, caption }: { name: string; id: string; caption: string }) {
+  return (
+    <figure className="shots">
+      <img className="desk" src={`/shots/${id}-desk.jpg`} width={1440} height={900} loading="lazy" alt={`${name} home page on a desktop screen`} />
+      <img className="mob" src={`/shots/${id}-mob.jpg`} width={600} height={1300} loading="lazy" alt={`${name} home page on a phone`} />
+      <figcaption>{caption}</figcaption>
+    </figure>
   );
 }
 
 function HealthExplorer() {
   return (
-    <article className="wrap section project">
-      <div>
-        <img className="project-logo" src="/logos/health-explorer.webp" width={456} height={182} alt="Health Explorer logo" loading="lazy" />
-        <h3>Health Explorer AI</h3>
-        <p className="stack"><strong>Built with</strong> React, Next.js, Ant Design</p>
-        <p className="project-links"><a href="https://www.healthexplorer.ai/">Visit healthexplorer.ai</a></p>
-      </div>
-      <div className="prose">
-        <p className="lead">
-          A platform that uses AI to help people in the UAE and Saudi Arabia find doctors, clinics and wellness
-          professionals.
-        </p>
-        <p>
-          I worked on the web frontend. I completely redesigned the interface to work well on phones, rebuilt the code
-          around reusable components, and connected it to the backend APIs. I also contributed to the doctor discovery
-          workflow, the part of the product where someone goes from a need to a suitable doctor.
-        </p>
-        <Gap>screenshots, ideally one screen before and after your redesign.</Gap>
+    <article className="health" id="health">
+      <div className="wrap">
+        <div className="health-head">
+          <h3>Health Explorer AI</h3>
+          <p className="lead">
+            A platform that uses AI to help people in the UAE and Saudi Arabia find doctors, clinics and wellness
+            professionals.
+          </p>
+        </div>
+        <Shots name="Health Explorer AI" id="health" caption="The live site, captured in December 2026." />
+        <div className="health-text">
+          <p>
+            I worked on the web frontend. I completely redesigned the interface to work well on phones, rebuilt the code
+            around reusable components, and connected it to the backend APIs. I also contributed to the doctor discovery
+            workflow, the part of the product where someone goes from a need to a suitable doctor.
+          </p>
+          <div>
+            <p className="built"><strong>Built with</strong> React, Next.js, Ant Design</p>
+            <p className="links"><a href="https://www.healthexplorer.ai/">Visit healthexplorer.ai</a></p>
+            <Gap>a screen from before your redesign, to show the change.</Gap>
+          </div>
+        </div>
       </div>
     </article>
   );
@@ -138,39 +151,52 @@ function HealthExplorer() {
 
 function Arts() {
   return (
-    <article className="wrap section project">
-      <div>
-        <img className="project-logo mark" src="/logos/n24-arts.webp" width={245} height={240} alt="N24 Arts logo" loading="lazy" />
-        <h3>N24 Arts</h3>
-        <p className="stack"><strong>Built with</strong> Firebase, Firestore, React, Vite, Material UI, Tailwind CSS</p>
-        <p className="project-links"><a href="https://www.n24arts.com/">Visit n24arts.com</a></p>
-      </div>
-      <div className="prose">
-        <p className="lead">A web app for showcasing, organizing and managing an art collection.</p>
-        <p>
-          I built the backend and the admin panel, where every artwork entry is managed. Haidar Fiaz built the public
-          frontend. We made it in May 2025.
-        </p>
+    <article className="n24" id="n24">
+      <div className="wrap n24-grid">
+        <Shots
+          name="N24 Arts"
+          id="n24"
+          caption="The public site, captured in December 2026. Haidar Fiaz built this frontend; my work is the backend and admin panel behind it."
+        />
+        <div>
+          <img className="logo" src="/logos/n24-arts.webp" width={245} height={240} alt="N24 Arts logo" loading="lazy" />
+          <h3>N24 Arts</h3>
+          <p className="lead">A web app for showcasing, organizing and managing an art collection.</p>
+          <p>
+            I built the backend and the admin panel, where every artwork entry is managed. Haidar Fiaz built the public
+            frontend. We made it in May 2025.
+          </p>
+          <p className="built"><strong>Built with</strong> Firebase, Firestore, React, Vite, Material UI, Tailwind CSS</p>
+          <p className="links"><a href="https://www.n24arts.com/">Visit n24arts.com</a></p>
+        </div>
       </div>
     </article>
   );
 }
 
+const ledger = [
+  { title: "Financial records", rows: ["Income", "Expenses", "Balances", "Transactions", "Historical statements"] },
+  { title: "Employee finance tracking", rows: ["Salaries", "Bonuses", "Payment records", "Timelines"] },
+];
+
 function DeepFinance() {
   return (
-    <article className="wrap section project">
-      <div>
-        <h3>Deep Finance</h3>
-        <p className="stack"><strong>Built with</strong> Next.js, React, TypeScript, Firebase</p>
-      </div>
-      <div className="prose">
-        <p className="lead">
-          A financial management platform that keeps personal, household and work finances in one place.
-        </p>
-        <p>
-          I worked on the financial records, covering income, expenses, balances, transactions and historical statements,
-          and contributed to employee finance tracking: salaries, bonuses, payment records and timelines.
-        </p>
+    <article className="finance" id="finance">
+      <div className="wrap finance-grid">
+        <div>
+          <h3>Deep Finance</h3>
+          <p className="lead">A financial management platform that keeps personal, household and work finances in one place.</p>
+          <p>I worked on the financial records and contributed to employee finance tracking.</p>
+          <p className="built"><strong>Built with</strong> Next.js, React, TypeScript, Firebase</p>
+        </div>
+        <div className="ledger">
+          {ledger.map((l) => (
+            <div key={l.title}>
+              <h4>{l.title}</h4>
+              <ul>{l.rows.map((r) => <li key={r}>{r}</li>)}</ul>
+            </div>
+          ))}
+        </div>
       </div>
     </article>
   );

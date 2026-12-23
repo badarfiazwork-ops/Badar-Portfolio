@@ -77,7 +77,7 @@ export function ContactForm() {
   const error = (id: Field) => errors[id] && <span className="error" id={`${id}-error`}>{errors[id]}</span>;
 
   return (
-    <form className="form" onSubmit={onSubmit} noValidate>
+    <form className="form" onSubmit={onSubmit} action={`mailto:${site.email}`} method="post" encType="text/plain" noValidate>
       <div className="field">
         <label htmlFor="name">Your name</label>
         <input {...props("name")} type="text" autoComplete="name" />
