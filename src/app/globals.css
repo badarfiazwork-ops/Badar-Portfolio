@@ -428,10 +428,25 @@ html:has(.viewer[open]) { overflow: hidden; }
     .flow li.on { color: #fff; }
     .flow li.on::after { transform: none; transition: transform 1.5s linear; }
   }
-  @supports (animation-timeline: view()) {
-    .screens .phone, .shots img { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-  }
 }
+/* Scroll reveals, switched on by Motion.tsx. One quiet movement; only the distance differs. */
+[data-reveal^="wait-"] { opacity: 0; }
+[data-reveal^="in-"] { animation: reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both; }
+[data-reveal="in-up"], [data-reveal="in-side"], [data-reveal="in-pop"] { --rise: 14px; }
+[data-reveal="in-flip"] { --rise: 24px; }
+[data-reveal="in-burst"] { --rise: 32px; --grow: 0.95; animation-duration: 1s; }
+@keyframes reveal { from { opacity: 0; transform: translateY(var(--rise)) scale(var(--grow, 1)); } }
+.progress { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .progress { display: block; position: fixed; top: 0; left: 0; z-index: 30; width: 100%; height: 2px; background: var(--orange); transform-origin: left; animation: fill linear both; animation-timeline: scroll(); }
+  }
+  .shots .zoom, .screens .zoom, .finance-shots .zoom { transition: translate 0.35s var(--ease); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .screens .zoom:hover, .shots .zoom:hover, .finance-shots .zoom:hover { translate: 0 -4px; }
+}
+@media print { [data-reveal] { opacity: 1; animation: none; } .progress { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @keyframes slide { from { transform: translateX(-48px); opacity: 0; } }
 @keyframes sweep { from { clip-path: inset(0 0 0 100%); } }

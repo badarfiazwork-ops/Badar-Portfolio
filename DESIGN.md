@@ -36,3 +36,5 @@ rise on project screenshots. CSS first. All of it off under reduced motion.
 Gradients, glass, glows, card grids, eyebrow labels, emoji icons, custom cursors, animation libraries, UI kits.
 
 Project screenshots open in a full-screen viewer that swings in and out with a rotation (requested by Badar); no animation under reduced motion.
+
+Scroll motion (requested by Badar, overrides the single-moment rule): `Motion.tsx` plays headings, rows, tags and screenshots in once, plus a scroll progress bar. No libraries; nothing under reduced motion.

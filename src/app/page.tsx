@@ -4,6 +4,7 @@ import { Experience } from "@/components/Experience";
 import { Expertise } from "@/components/Expertise";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { Motion } from "@/components/Motion";
 import { Journey } from "@/components/Journey";
 import { Work } from "@/components/Work";
 import { site } from "@/content/site";
@@ -24,6 +25,7 @@ export default function Page() {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <Header />
+      <Motion />
       <main id="main">
         <Hero />
         <About />

@@ -14,7 +14,7 @@ Any `animation`, `transition` or scroll behaviour.
 - CSS only, using `--ease`. No animation libraries.
 - State feedback 150–250ms; entrances 500–800ms. Animate `transform` and `opacity` (colour for hover).
 - Put new animations inside `@media (prefers-reduced-motion: no-preference)`.
-- Keep one orchestrated moment (the hero). Do not add fade-in-on-scroll to every section.
+- Keep one orchestrated moment (the hero). Scroll reveals live only in `Motion.tsx` (requested by Badar).
 
 ## Quality standards
 Content is readable without motion and never waits on it to appear after load.
