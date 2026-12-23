@@ -9,17 +9,14 @@ export function Hero() {
         <div className="hero-text">
           <p className="hero-title">{site.title}</p>
           <p className="hero-intro">
-            I take apps from design to production: React Native and Next.js in front, and the APIs, databases,
-            notifications and AI features behind them.
+            I build web and mobile applications with React, Next.js, React Native, TypeScript and Node.js, taking them
+            from design to production. My experience covers responsive interfaces, REST APIs and backend services,
+            relational and NoSQL databases, performance optimization and Claude API features.
           </p>
           <div className="actions">
             <a className="button solid" href="#work">View my work</a>
             <a className="button" href={site.resume} target="_blank" rel="noopener">Download resume</a>
           </div>
-          <p className="hero-intro more">
-            On Tameer.ai, an app for Pakistan’s construction industry, my work has covered screen design in Figma,
-            TypeScript development, the PostgreSQL, Firebase and GraphQL backend, CI/CD and Claude API features.
-          </p>
           <p className="hero-links">
             <a href={site.linkedin}>LinkedIn</a>
             <a href={site.github}>GitHub</a>

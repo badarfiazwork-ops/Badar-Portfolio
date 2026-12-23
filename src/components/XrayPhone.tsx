@@ -15,6 +15,7 @@ export function XrayPhone() {
   const [cut, setCut] = useState(52);
 
   return (
+    <>
     <div className="xray">
       <div className="xray-stage" style={{ "--cut": `${cut}%` } as CSSProperties}>
         <Phone
@@ -44,14 +45,15 @@ export function XrayPhone() {
         <button type="button" aria-pressed={cut === 100} onClick={() => setCut(100)}>The screen</button>
         <button type="button" aria-pressed={cut === 0} onClick={() => setCut(0)}>Behind it</button>
       </div>
-      <dl className="xray-notes">
-        {layers.map((l) => (
-          <div key={l.title}>
-            <dt>{l.title}</dt>
-            <dd>{l.body}</dd>
-          </div>
-        ))}
-      </dl>
     </div>
+    <dl className="xray-notes">
+      {layers.map((l) => (
+        <div key={l.title}>
+          <dt>{l.title}</dt>
+          <dd>{l.body}</dd>
+        </div>
+      ))}
+    </dl>
+    </>
   );
 }

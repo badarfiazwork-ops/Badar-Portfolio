@@ -4,7 +4,7 @@ Tokens live in `src/app/globals.css`. This file explains them. Change both toget
 
 ## Idea
 The screen and what is behind it. Badar builds both, so the site shows both: the x-ray phone in the hero,
-the notification path you can run. (The migration section and its race are hidden for now.)
+the notification paths laid out step by step. (The migration section and its race are hidden for now.)
 
 ## Colour
 | Token | Value | Use |
@@ -29,8 +29,10 @@ N24 #e4e1d0, Deep Finance #0e3b2c.
 Breakpoints 1080px and 760px. Corners are square; only phone frames are rounded.
 
 ## Motion
-One entrance (the hero divider sweeps in). Everything else answers an action, except a small scroll-linked
+One entrance (the hero divider sweeps in), and the notification paths fill slowly in a loop (requested by Badar; the one looping animation). Everything else answers an action, except a small scroll-linked
 rise on project screenshots. CSS first. All of it off under reduced motion.
 
 ## Not part of this system
 Gradients, glass, glows, card grids, eyebrow labels, emoji icons, custom cursors, animation libraries, UI kits.
+
+Project screenshots open in a full-screen viewer that swings in and out with a rotation (requested by Badar); no animation under reduced motion.

@@ -2,7 +2,7 @@ import { tameerContributions, tameerScreens, tameerStack } from "@/content/work"
 import { FlowRunner } from "./FlowRunner";
 import { More } from "./More";
 import { Gap } from "./Gap";
-import { Phone } from "./Phone";
+import { Zoom } from "./Zoom";
 import { Race } from "./Race";
 
 const index = [
@@ -48,7 +48,15 @@ function Tameer() {
         <ul className="screens" tabIndex={0} aria-label="App screenshots">
           {tameerScreens.map((s) => (
             <li key={s.id}>
-              <Phone id={s.id} height={s.height} alt={s.alt} sizes="(max-width: 760px) 72vw, 380px" />
+              <Zoom
+                className="phone"
+                src={`/screens/${s.id}-840.webp`}
+                srcSet={`/screens/${s.id}-480.webp 480w, /screens/${s.id}-840.webp 840w`}
+                sizes="(max-width: 760px) 72vw, 380px"
+                width={840}
+                height={s.height}
+                alt={s.alt}
+              />
               <p>{s.caption}</p>
             </li>
           ))}
@@ -116,8 +124,8 @@ function Migration() {
 function Shots({ name, id, caption }: { name: string; id: string; caption: string }) {
   return (
     <figure className="shots">
-      <img className="desk" src={`/shots/${id}-desk.jpg`} width={1440} height={900} loading="lazy" alt={`${name} home page on a desktop screen`} />
-      <img className="mob" src={`/shots/${id}-mob.jpg`} width={600} height={1300} loading="lazy" alt={`${name} home page on a phone`} />
+      <Zoom className="desk" src={`/shots/${id}-desk.jpg`} width={1440} height={900} alt={`${name} home page on a desktop screen`} />
+      <Zoom className="mob" src={`/shots/${id}-mob.jpg`} width={600} height={1300} alt={`${name} home page on a phone`} />
       <figcaption>{caption}</figcaption>
     </figure>
   );
@@ -126,26 +134,23 @@ function Shots({ name, id, caption }: { name: string; id: string; caption: strin
 function HealthExplorer() {
   return (
     <article className="health" id="health">
-      <div className="wrap">
+      <div className="wrap health-grid">
         <div className="project-title">
           <h3>Health Explorer AI</h3>
         </div>
         <Shots name="Health Explorer AI" id="health" caption="The live site, captured in December 2026." />
-        <p className="lead">
-          A platform that uses AI to help people in the UAE and Saudi Arabia find doctors, clinics and wellness
-          professionals.
-        </p>
         <div className="health-text">
+          <p className="lead">
+            A platform that uses AI to help people in the UAE and Saudi Arabia find doctors, clinics and wellness
+            professionals.
+          </p>
           <p>
             I worked on the web frontend. I completely redesigned the interface to work well on phones, rebuilt the code
             around reusable components, and connected it to the backend APIs. I also contributed to the doctor discovery
             workflow, the part of the product where someone goes from a need to a suitable doctor.
           </p>
-          <div>
-            <p className="built"><strong>Built with</strong> React, Next.js, Ant Design</p>
-            <p className="links"><a href="https://www.healthexplorer.ai/">Visit healthexplorer.ai</a></p>
-            <Gap>a screen from before your redesign, to show the change.</Gap>
-          </div>
+          <p className="built"><strong>Built with</strong> React, Next.js, Ant Design</p>
+          <p className="links"><a href="https://www.healthexplorer.ai/">Visit healthexplorer.ai</a></p>
         </div>
       </div>
     </article>
@@ -162,13 +167,12 @@ function Arts() {
         <Shots
           name="N24 Arts"
           id="n24"
-          caption="The public site, captured in December 2026. Haidar Fiaz built this frontend; my work is the backend and admin panel behind it."
+          caption="The public site, captured in December 2026."
         />
         <div className="n24-text">
           <p className="lead">A web app for showcasing, organizing and managing an art collection.</p>
           <p>
-            I built the backend and the admin panel, where every artwork entry is managed. Haidar Fiaz built the public
-            frontend. We made it in May 2025.
+            I built the backend and the admin panel, where every artwork entry is managed. The project dates from May 2025.
           </p>
           <p className="built"><strong>Built with</strong> Firebase, Firestore, React, Vite, Material UI, Tailwind CSS</p>
           <p className="links"><a href="https://www.n24arts.com/">Visit n24arts.com</a></p>
@@ -183,15 +187,31 @@ const ledger = [
   { title: "Employee finance tracking", rows: ["Salaries", "Bonuses", "Payment records", "Timelines"] },
 ];
 
+const financeShots = [
+  { id: "dashboard", height: 801, alt: "Deep Finance dashboard: balances in four currencies, balance trend and cash flow charts" },
+  { id: "records", height: 688, alt: "Deep Finance account records, showing an expense entry" },
+  { id: "employees", height: 688, alt: "Deep Finance employee table with salary and allowance columns" },
+  { id: "bank", height: 688, alt: "Deep Finance form for preparing a bank document" },
+];
+
 function DeepFinance() {
   return (
     <article className="finance" id="finance">
       <div className="wrap finance-grid">
-        <div>
+        <div className="project-title">
           <h3>Deep Finance</h3>
+        </div>
+        <figure className="finance-shots">
+          {financeShots.map((f) => (
+            <Zoom key={f.id} src={`/shots/finance-${f.id}.webp`} width={1470} height={f.height} alt={f.alt} />
+          ))}
+          <figcaption>Captured while signed in, December 2026. Select a screen to enlarge it.</figcaption>
+        </figure>
+        <div className="finance-text">
           <p className="lead">A financial management platform that keeps personal, household and work finances in one place.</p>
           <p>I worked on the financial records and contributed to employee finance tracking.</p>
           <p className="built"><strong>Built with</strong> Next.js, React, TypeScript, Firebase</p>
+          <p className="links"><a href="https://finance.deepailogics.com/">Visit Deep Finance</a></p>
         </div>
         <div className="ledger">
           {ledger.map((l) => (

@@ -6,6 +6,16 @@ import { nav, site } from "@/content/site";
 export function Header() {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("");
+  const [pastName, setPastName] = useState(false);
+
+  // The hero already shows the name in full, so the header adds it only once that has scrolled away.
+  useEffect(() => {
+    const title = document.querySelector("main h1");
+    if (!title) return;
+    const seen = new IntersectionObserver(([e]) => setPastName(!e.isIntersecting), { rootMargin: "-64px 0px 0px" });
+    seen.observe(title);
+    return () => seen.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -43,8 +53,10 @@ export function Header() {
   return (
     <header className="header">
       <div className="wrap header-row">
-        <a className="header-name" href="#top" onClick={() => setOpen(false)}>
-          {site.name}
+        <a className={pastName ? "header-name show" : "header-name"} href="#top" onClick={() => setOpen(false)}>
+          {/* The site's mark holds the spot while the name is on screen below. */}
+          <img src="/icon.svg" width={36} height={36} alt="" />
+          <span>{site.name}</span>
         </a>
         <button className="menu" type="button" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>
           {open ? "Close" : "Menu"}
