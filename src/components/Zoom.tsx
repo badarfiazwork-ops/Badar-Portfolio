@@ -15,6 +15,8 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt" | "classNam
 export function Zoom({ src, alt, className = "", full = src, ...img }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
+  const opener = useRef<HTMLButtonElement>(null);
+  const byPointer = useRef(false);
 
   function show() {
     setOpen(true);
@@ -29,7 +31,12 @@ export function Zoom({ src, alt, className = "", full = src, ...img }: Props) {
 
   return (
     <>
-      <button type="button" className={`zoom ${className}`} onClick={show} aria-label={`View full size: ${alt}`}>
+      <button type="button" className={`zoom ${className}`} ref={opener}
+        onClick={(e) => {
+          byPointer.current = e.detail > 0;
+          show();
+        }}
+        aria-label={`View full size: ${alt}`}>
         <img src={src} alt={alt} loading="lazy" {...img} />
       </button>
       <dialog
@@ -39,6 +46,8 @@ export function Zoom({ src, alt, className = "", full = src, ...img }: Props) {
         onClose={(e) => {
           e.currentTarget.classList.remove("closing");
           setOpen(false);
+          // Mouse and touch users get no leftover focus box; keyboard users keep their place.
+          if (byPointer.current) requestAnimationFrame(() => opener.current?.blur());
         }}
         onCancel={(e) => {
           e.preventDefault();

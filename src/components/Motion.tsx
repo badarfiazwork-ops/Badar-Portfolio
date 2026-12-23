@@ -5,10 +5,11 @@ import { useEffect } from "react";
 /** What animates in on scroll, and how. */
 const reveals: [string, string][] = [
   ["up", "main h2, main h3, main .lead, main h4.sub, .section-lead"],
-  ["side", ".work-index li, .contributions > div, .ledger li, .jobs li li, .study li, .job-when"],
+  ["side", ".work-index li, .contributions > div, .ledger li, .jobs li li, .study li, .job-when, .about-facts > div"],
   ["pop", ".expertise dd li"],
   ["burst", ".screens li"],
   ["flip", ".shots, .finance-shots"],
+  ["photo", ".portrait"],
 ];
 
 /**
