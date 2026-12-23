@@ -137,7 +137,7 @@ article.tameer { padding-block: var(--section); background: var(--tameer); color
 .tameer h3 { font-size: clamp(44px, 8vw, 116px); letter-spacing: -0.04em; }
 .tameer-head { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 24px 48px; align-items: end; margin-top: 40px; }
 .tameer-head .links { justify-content: flex-end; }
-.screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 72px); margin-block: clamp(56px, 8vw, 120px); }
+.screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 72px); margin-block: clamp(32px, 4vw, 56px); }
 .screens li:nth-child(1) { margin-top: clamp(40px, 8vw, 128px); }
 .screens li:nth-child(3) { margin-top: clamp(80px, 16vw, 256px); }
 .screens li:nth-child(3) p, .screens li:nth-child(1) p { max-width: 24ch; }
@@ -170,6 +170,12 @@ article.tameer { padding-block: var(--section); background: var(--tameer); color
 .migration-text { margin: clamp(56px, 7vw, 104px) 0 0 auto; max-width: 620px; }
 .migration-text p + p { margin-top: 1em; }
 
+/* The title leads every project that has screenshots. */
+.project-title { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.health .project-title { margin-bottom: clamp(32px, 4vw, 56px); }
+.health > .wrap > .lead { margin-top: 40px; }
+.tameer-head { margin-bottom: clamp(48px, 6vw, 88px); }
+
 /* Live-site captures */
 .shots { position: relative; padding-bottom: 8px; }
 .shots .desk { width: 88%; border: 2px solid var(--ink); }
@@ -178,7 +184,6 @@ article.tameer { padding-block: var(--section); background: var(--tameer); color
 
 /* Health Explorer */
 .health { padding-block: var(--section); background: var(--health); color: #fff; }
-.health-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 48px; align-items: end; margin-bottom: clamp(48px, 6vw, 88px); }
 .health h3 { font-size: clamp(32px, 4.4vw, 64px); }
 .health .shots .desk { border-color: #fff; }
 .health-text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 48px; margin-top: 56px; }
@@ -186,9 +191,10 @@ article.tameer { padding-block: var(--section); background: var(--tameer); color
 
 /* N24 Arts */
 .n24 { padding-block: var(--section); background: var(--n24); }
-.n24-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px clamp(32px, 5vw, 88px); align-items: center; }
-.n24 .logo { width: 110px; margin-bottom: 24px; }
-.n24 h3 { font-size: clamp(32px, 3.8vw, 56px); margin-bottom: 24px; }
+.n24-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: "shots title" "shots text"; grid-template-rows: auto 1fr; gap: 24px clamp(32px, 5vw, 88px); }
+.n24 .shots { grid-area: shots; }
+.n24 .project-title { grid-area: title; }
+.n24-text { grid-area: text; }
 .n24 .lead + p { margin-top: 1em; }
 .n24 .links { margin-top: 12px; }
 
@@ -272,8 +278,9 @@ article.tameer { padding-block: var(--section); background: var(--tameer); color
   .about-statement { grid-column: 1 / -1; }
   .about-body { grid-column: 4 / -1; }
   .about-aside { grid-column: 1 / -1; grid-row: auto; }
-  .tameer-head, .health-head, .health-text, .n24-grid, .finance-grid, .flow, .contributions div { grid-template-columns: minmax(0, 1fr); }
+  .tameer-head, .health-text, .n24-grid, .finance-grid, .flow, .contributions div { grid-template-columns: minmax(0, 1fr); }
   .tameer-head .links { justify-content: flex-start; }
+  .n24-grid { grid-template-areas: "title" "shots" "text"; }
   .expertise dl > div { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -327,7 +334,7 @@ article.tameer { padding-block: var(--section); background: var(--tameer); color
   .work-intro { padding-bottom: 40px; }
   .work-index a { min-height: 60px; align-content: center; padding-block: 12px; }
 
-  .tameer-head { margin-top: 20px; }
+  .tameer-head { margin-top: 0; margin-bottom: 32px; }
   .screens { margin-block: 32px; gap: 14px; }
   .screens li { flex-basis: 58vw; }
   .contributions { margin-block: 16px 0; }
@@ -340,12 +347,10 @@ article.tameer { padding-block: var(--section); background: var(--tameer); color
 
   /* A desktop capture is unreadable at this width, so show the phone one. */
   .shots .desk { display: none; }
-  .shots .mob { width: min(68%, 260px); margin: 0 auto; }
+  .shots .mob { top: 0; width: min(68%, 260px); margin: 0 auto; }
   .shots figcaption { margin-inline: auto; text-align: center; }
-  .health-head { margin-bottom: 32px; }
   .health-text { margin-top: 32px; }
-  .n24-grid { gap: 32px; }
-  .n24 .logo { width: 72px; margin-bottom: 16px; }
+  .n24-grid { gap: 24px; }
 
   .finance-grid { gap: 32px; }
   .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }

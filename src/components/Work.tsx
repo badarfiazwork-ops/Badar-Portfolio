@@ -41,7 +41,19 @@ function Tameer() {
   return (
     <article className="tameer" id="tameer">
       <div className="wrap">
-        <h3>Tameer.ai</h3>
+        <div className="project-title">
+          <h3>Tameer.ai</h3>
+        </div>
+
+        <ul className="screens" tabIndex={0} aria-label="App screenshots">
+          {tameerScreens.map((s) => (
+            <li key={s.id}>
+              <Phone id={s.id} height={s.height} alt={s.alt} sizes="(max-width: 760px) 72vw, 380px" />
+              <p>{s.caption}</p>
+            </li>
+          ))}
+        </ul>
+
         <div className="tameer-head">
           <p className="lead">
             A mobile app for Pakistan’s construction industry. Building a house there means finding architects,
@@ -54,15 +66,6 @@ function Tameer() {
             <a href="https://play.google.com/store/apps/details?id=com.tameerai.mobile">Google Play</a>
           </p>
         </div>
-
-        <ul className="screens" tabIndex={0} aria-label="App screenshots">
-          {tameerScreens.map((s) => (
-            <li key={s.id}>
-              <Phone id={s.id} height={s.height} alt={s.alt} sizes="(max-width: 760px) 72vw, 380px" />
-              <p>{s.caption}</p>
-            </li>
-          ))}
-        </ul>
 
         <h4 className="sub">What I worked on</h4>
         <More label={`Show all ${tameerContributions.length} areas`}>
@@ -124,14 +127,14 @@ function HealthExplorer() {
   return (
     <article className="health" id="health">
       <div className="wrap">
-        <div className="health-head">
+        <div className="project-title">
           <h3>Health Explorer AI</h3>
-          <p className="lead">
-            A platform that uses AI to help people in the UAE and Saudi Arabia find doctors, clinics and wellness
-            professionals.
-          </p>
         </div>
         <Shots name="Health Explorer AI" id="health" caption="The live site, captured in December 2026." />
+        <p className="lead">
+          A platform that uses AI to help people in the UAE and Saudi Arabia find doctors, clinics and wellness
+          professionals.
+        </p>
         <div className="health-text">
           <p>
             I worked on the web frontend. I completely redesigned the interface to work well on phones, rebuilt the code
@@ -153,14 +156,15 @@ function Arts() {
   return (
     <article className="n24" id="n24">
       <div className="wrap n24-grid">
+        <div className="project-title">
+          <h3>N24 Arts</h3>
+        </div>
         <Shots
           name="N24 Arts"
           id="n24"
           caption="The public site, captured in December 2026. Haidar Fiaz built this frontend; my work is the backend and admin panel behind it."
         />
-        <div>
-          <img className="logo" src="/logos/n24-arts.webp" width={245} height={240} alt="N24 Arts logo" loading="lazy" />
-          <h3>N24 Arts</h3>
+        <div className="n24-text">
           <p className="lead">A web app for showcasing, organizing and managing an art collection.</p>
           <p>
             I built the backend and the admin panel, where every artwork entry is managed. Haidar Fiaz built the public
