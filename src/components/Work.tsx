@@ -1,8 +1,7 @@
-import { tameerContributions, tameerScreens, tameerStack } from "@/content/work";
+import { tameerContributions, tameerStack } from "@/content/work";
 import { FlowRunner } from "./FlowRunner";
 import { More } from "./More";
 import { Gap } from "./Gap";
-import { Zoom } from "./Zoom";
 import { Race } from "./Race";
 
 const index = [
@@ -44,23 +43,6 @@ function Tameer() {
         <div className="project-title">
           <h3>Tameer.ai</h3>
         </div>
-
-        <ul className="screens" tabIndex={0} aria-label="App screenshots">
-          {tameerScreens.map((s) => (
-            <li key={s.id}>
-              <Zoom
-                className="phone"
-                src={`/screens/${s.id}-840.webp`}
-                srcSet={`/screens/${s.id}-480.webp 480w, /screens/${s.id}-840.webp 840w`}
-                sizes="(max-width: 760px) 72vw, 380px"
-                width={840}
-                height={s.height}
-                alt={s.alt}
-              />
-              <p>{s.caption}</p>
-            </li>
-          ))}
-        </ul>
 
         <div className="tameer-head">
           <p className="lead">
@@ -120,17 +102,6 @@ function Migration() {
   );
 }
 
-/** A desktop and a phone capture of a live site. */
-function Shots({ name, id, caption }: { name: string; id: string; caption: string }) {
-  return (
-    <figure className="shots">
-      <Zoom className="desk" src={`/shots/${id}-desk.jpg`} width={1440} height={900} alt={`${name} home page on a desktop screen`} />
-      <Zoom className="mob" src={`/shots/${id}-mob.jpg`} width={600} height={1300} alt={`${name} home page on a phone`} />
-      <figcaption>{caption}</figcaption>
-    </figure>
-  );
-}
-
 function HealthExplorer() {
   return (
     <article className="health" id="health">
@@ -138,7 +109,6 @@ function HealthExplorer() {
         <div className="project-title">
           <h3>Health Explorer AI</h3>
         </div>
-        <Shots name="Health Explorer AI" id="health" caption="The live site, captured in December 2026." />
         <div className="health-text">
           <p className="lead">
             A platform that uses AI to help people in the UAE and Saudi Arabia find doctors, clinics and wellness
@@ -164,11 +134,6 @@ function Arts() {
         <div className="project-title">
           <h3>N24 Arts</h3>
         </div>
-        <Shots
-          name="N24 Arts"
-          id="n24"
-          caption="The public site, captured in December 2026."
-        />
         <div className="n24-text">
           <p className="lead">A web app for showcasing, organizing and managing an art collection.</p>
           <p>
@@ -187,13 +152,6 @@ const ledger = [
   { title: "Employee finance tracking", rows: ["Salaries", "Bonuses", "Payment records", "Timelines"] },
 ];
 
-const financeShots = [
-  { id: "dashboard", height: 801, alt: "Deep Finance dashboard: balances in four currencies, balance trend and cash flow charts" },
-  { id: "records", height: 688, alt: "Deep Finance account records, showing an expense entry" },
-  { id: "employees", height: 688, alt: "Deep Finance employee table with salary and allowance columns" },
-  { id: "bank", height: 688, alt: "Deep Finance form for preparing a bank document" },
-];
-
 function DeepFinance() {
   return (
     <article className="finance" id="finance">
@@ -201,12 +159,6 @@ function DeepFinance() {
         <div className="project-title">
           <h3>Deep Finance</h3>
         </div>
-        <figure className="finance-shots">
-          {financeShots.map((f) => (
-            <Zoom key={f.id} src={`/shots/finance-${f.id}.webp`} width={1470} height={f.height} alt={f.alt} />
-          ))}
-          <figcaption>Captured while signed in, December 2026. Select a screen to enlarge it.</figcaption>
-        </figure>
         <div className="finance-text">
           <p className="lead">A financial management platform that keeps personal, household and work finances in one place.</p>
           <p>I worked on the financial records and contributed to employee finance tracking.</p>

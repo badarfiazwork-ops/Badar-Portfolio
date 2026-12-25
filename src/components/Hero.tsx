@@ -1,5 +1,4 @@
 import { site } from "@/content/site";
-import { XrayPhone } from "./XrayPhone";
 
 export function Hero() {
   return (
@@ -13,6 +12,8 @@ export function Hero() {
             from design to production. My experience covers responsive interfaces, REST APIs and backend services,
             relational and NoSQL databases, performance optimization and Claude API features.
           </p>
+        </div>
+        <div className="hero-side">
           <div className="actions">
             <a className="button solid" href="#work">View my work</a>
             <a className="button" href={site.resume} target="_blank" rel="noopener">Download resume</a>
@@ -23,7 +24,6 @@ export function Hero() {
             <span>{site.location}</span>
           </p>
         </div>
-        <XrayPhone />
       </div>
     </section>
   );

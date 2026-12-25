@@ -7,8 +7,6 @@ const reveals: [string, string][] = [
   ["up", "main h2, main h3, main .lead, main h4.sub, .section-lead"],
   ["side", ".work-index li, .contributions > div, .ledger li, .jobs li li, .study li, .job-when, .about-facts > div"],
   ["pop", ".expertise dd li"],
-  ["burst", ".screens li"],
-  ["flip", ".shots, .finance-shots"],
   ["photo", ".portrait"],
 ];
 
@@ -27,9 +25,7 @@ export function Motion() {
           .forEach((e, i) => {
             const el = e.target as HTMLElement;
             // Things arriving together follow one another.
-            // The three app screens take turns, so each arrival is seen.
-            const gap = el.dataset.reveal === "wait-burst" ? 160 : 50;
-            el.style.setProperty("--d", `${Math.min(i, 6) * gap}ms`);
+            el.style.setProperty("--d", `${Math.min(i, 6) * 50}ms`);
             el.dataset.reveal = el.dataset.reveal!.replace("wait-", "in-");
             seen.unobserve(el);
           }),
