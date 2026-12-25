@@ -5,6 +5,3 @@ preview
 next-env.d.ts
 *.tsbuildinfo
 .env*.local
-
-# Local backup of removed screenshots; keep out of the public repo
-removed-screenshots/

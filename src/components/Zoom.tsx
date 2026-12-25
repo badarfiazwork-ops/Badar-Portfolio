@@ -11,7 +11,7 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt" | "classNam
   full?: string;
 };
 
-/** A picture that opens full size in a dialog, swinging in and out. */
+/** A screenshot that opens full size in a dialog, swinging in and out. */
 export function Zoom({ src, alt, className = "", full = src, ...img }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
